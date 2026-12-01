@@ -191,5 +191,16 @@
   "k": "A_base=2, B_progressiva=2",
   "celulas": "47",
   "ciclo_ref": 100
+ },
+ "Encapsulamento-02_Eliminacao-Regressiva_XJTU.html": {
+  "fase": "Seleção de características: encapsulamento",
+  "titulo": "Encapsulamento 02: Eliminação Regressiva",
+  "data": "2026-12-01",
+  "quando": "2026-12-01 11:27:50.714863-03:00",
+  "datasets": "XJTU",
+  "features": "A_base: tensao, cap, corrente | B_regressiva: tensao_carga, tensao, corrente",
+  "k": "A_base=2, B_regressiva=3",
+  "celulas": "47",
+  "ciclo_ref": 100
  }
 }

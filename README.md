@@ -69,6 +69,7 @@ Nº = ordem em que o teste foi feito.
 | 32 | 25/11/2026 | [Encapsulamento 02: Eliminação Regressiva: 13 datasets Li-ion](https://manrique-kraus.github.io/testes/relatorios/Encapsulamento-02_Eliminacao-Regressiva_13-datasets.html) | 13 datasets Li-ion | A\_base: tensao, cap, corrente / B\_regressiva: cap, tempo\_desc, corrente\_carga | A\_base=17, B\_regressiva=7 | 857 |
 | 33 | 25/11/2026 | [Encapsulamento 03: Eliminação Recursiva (RFE): 13 datasets Li-ion](https://manrique-kraus.github.io/testes/relatorios/Encapsulamento-03_RFE_13-datasets.html) | 13 datasets Li-ion | A\_base: tensao, cap, corrente / B\_rfe: cap, tempo\_desc, dtensao | A\_base=17, B\_rfe=4 | 857 |
 | 34 | 01/12/2026 | [Encapsulamento 01: Seleção Progressiva: XJTU](https://manrique-kraus.github.io/testes/relatorios/Encapsulamento-01_Selecao-Progressiva_XJTU.html) | XJTU | A\_base: tensao, cap, corrente / B\_progressiva: corrente\_carga, dcap, tensao\_carga | A\_base=2, B\_progressiva=2 | 47 |
+| 35 | 01/12/2026 | [Encapsulamento 02: Eliminação Regressiva: XJTU](https://manrique-kraus.github.io/testes/relatorios/Encapsulamento-02_Eliminacao-Regressiva_XJTU.html) | XJTU | A\_base: tensao, cap, corrente / B\_regressiva: tensao\_carga, tensao, corrente | A\_base=2, B\_regressiva=3 | 47 |
 
 ## Fase 8: Todos os campos da tabela (verdes)
 

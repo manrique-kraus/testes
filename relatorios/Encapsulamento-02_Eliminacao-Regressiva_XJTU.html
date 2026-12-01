@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="pt-br"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seleção por encapsulamento 02: Eliminação Regressiva (XJTU)</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; color:#222; background:#fafafa; margin:0; }
+  main { max-width:1500px; margin:0 auto; padding:0 24px 40px; }
+  h1 { font-size:24px; margin:18px 0 6px; }
+  h2 { font-size:22px; border-bottom:3px solid #2196F3; padding-bottom:4px; margin:0 0 8px; }
+  nav { position:sticky; top:0; background:#fff; border-bottom:1px solid #ddd; padding:10px 24px; z-index:9;
+         display:flex; flex-wrap:wrap; gap:6px 14px; font-size:14px; }
+  nav a { color:#1565c0; text-decoration:none; }
+  section { background:#fff; border:1px solid #ddd; border-radius:8px; padding:18px; margin:22px 0;
+             scroll-margin-top:60px; }
+  .info { color:#444; font-size:14px; margin:0 0 12px; }
+  .dupla { display:grid; grid-template-columns:1fr 1.6fr; gap:14px; align-items:start; }
+  @media (max-width:900px) { .dupla { grid-template-columns:1fr; } }
+  figure { margin:0 0 14px; }
+  figcaption { font-size:13px; color:#666; text-align:center; }
+  img { width:100%; border:1px solid #eee; background:#fff; }
+  .tab { border-collapse:collapse; font-size:13px; }
+  .tab th, .tab td { border:1px solid #ccc; padding:4px 10px; text-align:center; }
+  .tab th { background:#eceff1; }
+  tr.falhou td { color:#999; }
+  .obs, .voltar { color:#666; font-size:13px; }
+  .topo { text-align:right; font-size:13px; margin:6px 0 0; }
+  details { margin-top:8px; }
+</style></head><body id="topo">
+<nav><b>Testes:</b> <a href="#selecao">Seleção</a> <a href="#comparacao">Comparação</a> <a href="#teste-A-base">A_base</a> <a href="#teste-B-regressiva">B_regressiva</a></nav>
+<main>
+<p class="voltar"><a href="../index.html">← todos os relatórios</a></p>
+<h1>Seleção por encapsulamento 02: Eliminação Regressiva (XJTU)</h1>
+<p class="obs">Eliminação Regressiva: começa com todas e, em cada passo, retira a de maior p-valor na regressão linear da vida útil. As 3 mais importantes formam o conjunto B_regressiva, comparado com o conjunto base no mesmo teste (DBSCAN + 5 algoritmos, mesmas células). A vida escolhe as features, mas não entra no clustering nem nas métricas.</p>
+<p class="obs"><b>A_base</b>: tensao,cap,corrente · <b>B_regressiva</b>: tensao_carga,tensao,corrente<br>ciclos 6–10 e 96–100 · MinPts = 6 · K = do DBSCAN</p>
+
+<section id="resumo"><h2>Resumo</h2><div style="overflow-x:auto"><table class="tab"><tr><th>teste</th><th>features</th><th>células</th><th>ruído</th><th>células no estágio 2</th><th>K DBSCAN</th><th>K usado</th><th>Eps</th><th>maior silhueta</th><th>situação</th></tr><tr class="ok"><td><a href="#teste-A-base">A_base</a></td><td>tensao, cap, corrente</td><td>47</td><td>15</td><td>32</td><td>2</td><td>2</td><td>0.104</td><td>SVC</td><td>ok</td></tr><tr class="ok"><td><a href="#teste-B-regressiva">B_regressiva</a></td><td>tensao_carga, tensao, corrente</td><td>47</td><td>17</td><td>30</td><td>3</td><td>3</td><td>0.0747</td><td>SVC</td><td>ok</td></tr></table></div></section>
+<section id="selecao"><h2>Seleção das features: Eliminação Regressiva</h2>
+  <p class="info">Escolhidas: <b>tensao_carga, tensao, corrente</b> · base: <b>tensao, cap, corrente</b></p>
+  <figure><a href="Encapsulamento-02_Eliminacao-Regressiva_XJTU/00_selecao.png" target="_blank"><img src="Encapsulamento-02_Eliminacao-Regressiva_XJTU/00_selecao.png" loading="lazy"></a>
+  <figcaption>Ranking das candidatas e distribuição das escolhidas</figcaption></figure>
+  <details open><summary>Ranking completo (desempenho = R² ajustado do modelo com as features até a linha)</summary><table class="dataframe tab">
+  <thead>
+    <tr style="text-align: right;">
+      <th>posição</th>
+      <th>feature</th>
+      <th>descrição</th>
+      <th>desempenho</th>
+      <th>situação</th>
+      <th>no conjunto base</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>tensao_carga</td>
+      <td>Tensão média de carga (V)</td>
+      <td>0.7469</td>
+      <td>escolhida</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>tensao</td>
+      <td>Tensão média de descarga (V)</td>
+      <td>0.7422</td>
+      <td>escolhida</td>
+      <td>sim</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>corrente</td>
+      <td>Corrente de descarga (C)</td>
+      <td>0.8616</td>
+      <td>escolhida</td>
+      <td>sim</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>cap_carga</td>
+      <td>Capacidade de carga / nominal</td>
+      <td>0.8696</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>tempo_desc</td>
+      <td>Tempo de descarga (h)</td>
+      <td>0.8845</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>dcap_carga</td>
+      <td>Δ Capacidade de carga / nominal</td>
+      <td>0.9051</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>tempo_carga</td>
+      <td>Tempo de carga (h)</td>
+      <td>0.9192</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>cap</td>
+      <td>SOH (capacidade de descarga)</td>
+      <td>0.9218</td>
+      <td></td>
+      <td>sim</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>dtensao</td>
+      <td>Δ Tensão média de descarga (V)</td>
+      <td>0.9315</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>dtempo_carga</td>
+      <td>Δ Tempo de carga (h)</td>
+      <td>0.9300</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>dcorrente_carga</td>
+      <td>Δ Corrente média de carga (C)</td>
+      <td>0.9299</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td>dcap</td>
+      <td>Δ SOH (capacidade de descarga)</td>
+      <td>0.9292</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td>dcorrente</td>
+      <td>Δ Corrente de descarga (C)</td>
+      <td>0.9277</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>dtensao_carga</td>
+      <td>Δ Tensão média de carga (V)</td>
+      <td>0.9280</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>15</td>
+      <td>corrente_carga</td>
+      <td>Corrente média de carga (C)</td>
+      <td>0.9272</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>16</td>
+      <td>dtempo_desc</td>
+      <td>Δ Tempo de descarga (h)</td>
+      <td>0.9250</td>
+      <td></td>
+      <td></td>
+    </tr>
+  </tbody>
+</table></details></section>
+<section id="comparacao"><h2>Comparação entre os conjuntos</h2>
+  <figure><a href="Encapsulamento-02_Eliminacao-Regressiva_XJTU/00_comparacao.png" target="_blank"><img src="Encapsulamento-02_Eliminacao-Regressiva_XJTU/00_comparacao.png" loading="lazy"></a>
+  <figcaption>Métricas internas, por algoritmo e conjunto</figcaption></figure>
+  <p class="info">Placar: em quantos algoritmos cada conjunto ganhou cada métrica</p><table class="dataframe tab">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>A_base</th>
+      <th>B_regressiva</th>
+    </tr>
+    <tr>
+      <th>métrica</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Silhouette</th>
+      <td>0</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>Davies-Bouldin</th>
+      <td>0</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>Calinski-Harabasz</th>
+      <td>0</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>Dunn</th>
+      <td>0</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>Xie-Beni</th>
+      <td>0</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>DBCV</th>
+      <td>0</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>TOTAL</th>
+      <td>0</td>
+      <td>30</td>
+    </tr>
+  </tbody>
+</table></section>
+
+<section id="teste-A-base">
+  <h2>A_base: tensao, cap, corrente</h2>
+  <p class="info">células: <b>47</b> · ruído: <b>15</b> · células no estágio 2: <b>32</b> · K DBSCAN: <b>2</b> · K usado: <b>2</b> · Eps: <b>0.104</b><br>Situação: <b>ok</b></p>
+  <div class="dupla"><figure><a href="Encapsulamento-02_Eliminacao-Regressiva_XJTU/00_A_base/A_base_1_dbscan.png" target="_blank"><img src="Encapsulamento-02_Eliminacao-Regressiva_XJTU/00_A_base/A_base_1_dbscan.png" loading="lazy"></a><figcaption>Estágio 1: DBSCAN (X preto = ruído retirado)</figcaption></figure><figure><a href="Encapsulamento-02_Eliminacao-Regressiva_XJTU/00_A_base/A_base_3_metricas.png" target="_blank"><img src="Encapsulamento-02_Eliminacao-Regressiva_XJTU/00_A_base/A_base_3_metricas.png" loading="lazy"></a><figcaption>Métricas de validação</figcaption></figure></div>
+  <figure><a href="Encapsulamento-02_Eliminacao-Regressiva_XJTU/00_A_base/A_base_2_clusters.png" target="_blank"><img src="Encapsulamento-02_Eliminacao-Regressiva_XJTU/00_A_base/A_base_2_clusters.png" loading="lazy"></a><figcaption>Estágio 2: clusters dos 5 algoritmos</figcaption></figure>
+  <figure><a href="Encapsulamento-02_Eliminacao-Regressiva_XJTU/00_A_base/A_base_4_vida.png" target="_blank"><img src="Encapsulamento-02_Eliminacao-Regressiva_XJTU/00_A_base/A_base_4_vida.png" loading="lazy"></a><figcaption>Vida útil por cluster</figcaption></figure>
+  <details><summary>Tabela de métricas</summary><table class="dataframe tab">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Silhouette</th>
+      <th>Davies-Bouldin</th>
+      <th>Calinski-Harabasz</th>
+      <th>Dunn</th>
+      <th>Xie-Beni</th>
+      <th>DBCV</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>SVC</th>
+      <td>0.83</td>
+      <td>0.2072</td>
+      <td>257.2121</td>
+      <td>1.5736</td>
+      <td>0.0219</td>
+      <td>0.8824</td>
+    </tr>
+    <tr>
+      <th>K-means</th>
+      <td>0.83</td>
+      <td>0.2072</td>
+      <td>257.2121</td>
+      <td>1.5736</td>
+      <td>0.0219</td>
+      <td>0.8824</td>
+    </tr>
+    <tr>
+      <th>GMM</th>
+      <td>0.83</td>
+      <td>0.2072</td>
+      <td>257.2121</td>
+      <td>1.5736</td>
+      <td>0.0219</td>
+      <td>0.8824</td>
+    </tr>
+    <tr>
+      <th>FCM</th>
+      <td>0.83</td>
+      <td>0.2072</td>
+      <td>257.2121</td>
+      <td>1.5736</td>
+      <td>0.0219</td>
+      <td>0.8824</td>
+    </tr>
+    <tr>
+      <th>SOM</th>
+      <td>0.83</td>
+      <td>0.2072</td>
+      <td>257.2121</td>
+      <td>1.5736</td>
+      <td>0.0219</td>
+      <td>0.8824</td>
+    </tr>
+  </tbody>
+</table></details>
+  <p class="topo"><a href="#topo">↑ voltar ao topo</a></p>
+</section>
+<section id="teste-B-regressiva">
+  <h2>B_regressiva: tensao_carga, tensao, corrente</h2>
+  <p class="info">células: <b>47</b> · ruído: <b>17</b> · células no estágio 2: <b>30</b> · K DBSCAN: <b>3</b> · K usado: <b>3</b> · Eps: <b>0.0747</b><br>Situação: <b>ok</b></p>
+  <div class="dupla"><figure><a href="Encapsulamento-02_Eliminacao-Regressiva_XJTU/01_B_regressiva/B_regressiva_1_dbscan.png" target="_blank"><img src="Encapsulamento-02_Eliminacao-Regressiva_XJTU/01_B_regressiva/B_regressiva_1_dbscan.png" loading="lazy"></a><figcaption>Estágio 1: DBSCAN (X preto = ruído retirado)</figcaption></figure><figure><a href="Encapsulamento-02_Eliminacao-Regressiva_XJTU/01_B_regressiva/B_regressiva_3_metricas.png" target="_blank"><img src="Encapsulamento-02_Eliminacao-Regressiva_XJTU/01_B_regressiva/B_regressiva_3_metricas.png" loading="lazy"></a><figcaption>Métricas de validação</figcaption></figure></div>
+  <figure><a href="Encapsulamento-02_Eliminacao-Regressiva_XJTU/01_B_regressiva/B_regressiva_2_clusters.png" target="_blank"><img src="Encapsulamento-02_Eliminacao-Regressiva_XJTU/01_B_regressiva/B_regressiva_2_clusters.png" loading="lazy"></a><figcaption>Estágio 2: clusters dos 5 algoritmos</figcaption></figure>
+  <figure><a href="Encapsulamento-02_Eliminacao-Regressiva_XJTU/01_B_regressiva/B_regressiva_4_vida.png" target="_blank"><img src="Encapsulamento-02_Eliminacao-Regressiva_XJTU/01_B_regressiva/B_regressiva_4_vida.png" loading="lazy"></a><figcaption>Vida útil por cluster</figcaption></figure>
+  <details><summary>Tabela de métricas</summary><table class="dataframe tab">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Silhouette</th>
+      <th>Davies-Bouldin</th>
+      <th>Calinski-Harabasz</th>
+      <th>Dunn</th>
+      <th>Xie-Beni</th>
+      <th>DBCV</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>SVC</th>
+      <td>0.9157</td>
+      <td>0.1049</td>
+      <td>1844.7857</td>
+      <td>3.2782</td>
+      <td>0.0056</td>
+      <td>0.9284</td>
+    </tr>
+    <tr>
+      <th>K-means</th>
+      <td>0.9157</td>
+      <td>0.1049</td>
+      <td>1844.7857</td>
+      <td>3.2782</td>
+      <td>0.0056</td>
+      <td>0.9284</td>
+    </tr>
+    <tr>
+      <th>GMM</th>
+      <td>0.9157</td>
+      <td>0.1049</td>
+      <td>1844.7857</td>
+      <td>3.2782</td>
+      <td>0.0056</td>
+      <td>0.9284</td>
+    </tr>
+    <tr>
+      <th>FCM</th>
+      <td>0.9157</td>
+      <td>0.1049</td>
+      <td>1844.7857</td>
+      <td>3.2782</td>
+      <td>0.0056</td>
+      <td>0.9284</td>
+    </tr>
+    <tr>
+      <th>SOM</th>
+      <td>0.9157</td>
+      <td>0.1049</td>
+      <td>1844.7857</td>
+      <td>3.2782</td>
+      <td>0.0056</td>
+      <td>0.9284</td>
+    </tr>
+  </tbody>
+</table></details>
+  <p class="topo"><a href="#topo">↑ voltar ao topo</a></p>
+</section>
+</main></body></html>
