@@ -180,5 +180,16 @@
   "k": "A_base=17, B_rfe=4",
   "celulas": "857",
   "ciclo_ref": 100
+ },
+ "Encapsulamento-01_Selecao-Progressiva_XJTU.html": {
+  "fase": "Seleção de características: encapsulamento",
+  "titulo": "Encapsulamento 01: Seleção Progressiva",
+  "data": "2026-12-01",
+  "quando": "2026-12-01 11:23:45.452040-03:00",
+  "datasets": "XJTU",
+  "features": "A_base: tensao, cap, corrente | B_progressiva: corrente_carga, dcap, tensao_carga",
+  "k": "A_base=2, B_progressiva=2",
+  "celulas": "47",
+  "ciclo_ref": 100
  }
 }

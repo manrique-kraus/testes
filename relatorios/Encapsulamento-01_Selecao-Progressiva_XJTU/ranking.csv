@@ -1,0 +1,17 @@
+posição,feature,descrição,desempenho,situação,no conjunto base
+1,corrente_carga,Corrente média de carga (C),0.68,escolhida,
+2,dcap,Δ SOH (capacidade de descarga),0.68,escolhida,
+3,tensao_carga,Tensão média de carga (V),0.68,escolhida,
+4,dcap_carga,Δ Capacidade de carga / nominal,0.68,,
+5,tempo_carga,Tempo de carga (h),0.68,,
+6,dcorrente,Δ Corrente de descarga (C),0.68,,
+7,corrente,Corrente de descarga (C),0.673333,,sim
+8,dtensao_carga,Δ Tensão média de carga (V),0.673333,,
+9,dtempo_carga,Δ Tempo de carga (h),0.673333,,
+10,tempo_desc,Tempo de descarga (h),0.674074,,
+11,dcorrente_carga,Δ Corrente média de carga (C),0.666667,,
+12,cap_carga,Capacidade de carga / nominal,0.667407,,
+13,cap,SOH (capacidade de descarga),0.68963,,sim
+14,tensao,Tensão média de descarga (V),0.688889,,sim
+15,dtensao,Δ Tensão média de descarga (V),0.674074,,
+16,dtempo_desc,Δ Tempo de descarga (h),0.680741,,
