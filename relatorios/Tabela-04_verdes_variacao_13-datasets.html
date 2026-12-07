@@ -30,9 +30,9 @@
 <main>
 <p class="voltar"><a href="../index.html">← todos os relatórios</a></p>
 <h1>Tabela 04: campos verdes, ciclo 100 + variação do ciclo 10 ao 100 (13 datasets Li-ion)</h1>
-<p class="obs">Datasets: CALCE, HNEI, HUST, ISU_ILCC, MATR, MICH, MICH_EXP, RWTH, SNL, Stanford, Tongji, UL_PUR, XJTU<br>ciclos 6–10 e 96–100 · MinPts = 6 · K = do DBSCAN</p>
+<p class="obs">Datasets: CALCE, HNEI, HUST, ISU_ILCC, MATR, MICH, MICH_EXP, RWTH, SNL, Stanford, Tongji, UL_PUR, XJTU<br>ciclos 6–10 e 96–100 · MinPts = 46 · K = do DBSCAN</p>
 
-<section id="resumo"><h2>Resumo</h2><table class="tab"><tr><th>datasets</th><td>13 datasets Li-ion</td></tr><tr><th>campos</th><td>23</td></tr><tr><th>campos que variam</th><td>19</td></tr><tr><th>sem variação</th><td>prof_carga, prof_descarga, ciclos_gastos, n_ciclo</td></tr><tr><th>células</th><td>857</td></tr><tr><th>ruído</th><td>79</td></tr><tr><th>células no estágio 2</th><td>778</td></tr><tr><th>K DBSCAN</th><td>16</td></tr><tr><th>K usado</th><td>16</td></tr><tr><th>Eps</th><td>0.2499</td></tr><tr><th>maior silhueta</th><td>SVC</td></tr><tr><th>situação</th><td>ok (5 aviso(s))</td></tr></table></section>
+<section id="resumo"><h2>Resumo</h2><table class="tab"><tr><th>datasets</th><td>13 datasets Li-ion</td></tr><tr><th>campos</th><td>23</td></tr><tr><th>campos que variam</th><td>19</td></tr><tr><th>sem variação</th><td>prof_carga, prof_descarga, ciclos_gastos, n_ciclo</td></tr><tr><th>células</th><td>857</td></tr><tr><th>ruído</th><td>193</td></tr><tr><th>células no estágio 2</th><td>664</td></tr><tr><th>K DBSCAN</th><td>5</td></tr><tr><th>K usado</th><td>5</td></tr><tr><th>Eps</th><td>0.5665</td></tr><tr><th>maior silhueta</th><td>K-means</td></tr><tr><th>situação</th><td>ok</td></tr></table></section>
 <section id="campos"><h2>Campos usados</h2><table class="tab"><tr><th>nome</th><th>campo</th><th>medido</th><th>varia entre as células</th></tr><tr><td>nominal</td><td>Capacidade nominal (Ah)</td><td>por célula</td><td>sim</td></tr><tr><td>catodo</td><td>Material do cátodo</td><td>por célula</td><td>sim</td></tr><tr><td>anodo</td><td>Material do ânodo</td><td>por célula</td><td>sim</td></tr><tr><td>formato</td><td>Formato</td><td>por célula</td><td>sim</td></tr><tr><td>prot_carga</td><td>Protocolo de carga (C médio)</td><td>por célula</td><td>sim</td></tr><tr><td>prot_descarga</td><td>Protocolo de descarga (C médio)</td><td>por célula</td><td>sim</td></tr><tr><td>faixa_soc</td><td>Faixa de SOC (fim − início)</td><td>por célula</td><td>sim</td></tr><tr><td>prof_carga</td><td>Profundidade de carga</td><td>por célula</td><td>não</td></tr><tr><td>prof_descarga</td><td>Profundidade de descarga</td><td>por célula</td><td>não</td></tr><tr><td>v_max</td><td>Tensão máxima (V)</td><td>por célula</td><td>sim</td></tr><tr><td>v_min</td><td>Tensão mínima (V)</td><td>por célula</td><td>sim</td></tr><tr><td>ciclos_gastos</td><td>Ciclos já gastos</td><td>por célula</td><td>não</td></tr><tr><td>n_ciclo</td><td>Nº do ciclo</td><td>por ciclo</td><td>não</td></tr><tr><td>tensao</td><td>Tensão média de descarga (V)</td><td>ciclo 100</td><td>sim</td></tr><tr><td>corrente</td><td>Corrente de descarga (C)</td><td>ciclo 100</td><td>sim</td></tr><tr><td>cap</td><td>Capacidade de descarga / nominal</td><td>ciclo 100</td><td>sim</td></tr><tr><td>cap_carga</td><td>Capacidade de carga / nominal</td><td>ciclo 100</td><td>sim</td></tr><tr><td>tempo</td><td>Tempo de carga + descarga (h)</td><td>ciclo 100</td><td>sim</td></tr><tr><td>dtensao</td><td>Δ Tensão média de descarga (V), ciclo 10 → 100</td><td>variação 10 → 100</td><td>sim</td></tr><tr><td>dcorrente</td><td>Δ Corrente de descarga (C), ciclo 10 → 100</td><td>variação 10 → 100</td><td>sim</td></tr><tr><td>dcap</td><td>Δ Capacidade de descarga / nominal, ciclo 10 → 100</td><td>variação 10 → 100</td><td>sim</td></tr><tr><td>dcap_carga</td><td>Δ Capacidade de carga / nominal, ciclo 10 → 100</td><td>variação 10 → 100</td><td>sim</td></tr><tr><td>dtempo</td><td>Δ Tempo de carga + descarga (h), ciclo 10 → 100</td><td>variação 10 → 100</td><td>sim</td></tr></table></section>
 <section id="estagio1"><h2>DBSCAN e métricas</h2><p class="info">Gráficos 3D: 3 primeiras componentes do PCA. O clustering usa todos os campos.</p>
   <div class="dupla"><figure><a href="Tabela-04_verdes_variacao_13-datasets/04_verdes_variacao_1_dbscan.png" target="_blank"><img src="Tabela-04_verdes_variacao_13-datasets/04_verdes_variacao_1_dbscan.png" loading="lazy"></a><figcaption>Estágio 1: DBSCAN (X preto = ruído retirado)</figcaption></figure><figure><a href="Tabela-04_verdes_variacao_13-datasets/04_verdes_variacao_3_metricas.png" target="_blank"><img src="Tabela-04_verdes_variacao_13-datasets/04_verdes_variacao_3_metricas.png" loading="lazy"></a><figcaption>Métricas de validação</figcaption></figure></div>
@@ -51,39 +51,48 @@
   <tbody>
     <tr>
       <th>SVC</th>
-      <td>0.6599</td>
-      <td>0.4703</td>
-      <td>690.1790</td>
-      <td>0.1281</td>
-      <td>1.5364</td>
-      <td>0.7206</td>
+      <td>0.5455</td>
+      <td>0.9593</td>
+      <td>706.8139</td>
+      <td>0.0472</td>
+      <td>0.4801</td>
+      <td>0.1992</td>
     </tr>
     <tr>
       <th>K-means</th>
-      <td>0.6470</td>
-      <td>0.6168</td>
-      <td>1342.3203</td>
-      <td>0.0648</td>
-      <td>0.1620</td>
-      <td>0.4148</td>
+      <td>0.6215</td>
+      <td>0.6044</td>
+      <td>1010.2720</td>
+      <td>0.5624</td>
+      <td>0.1765</td>
+      <td>0.7000</td>
     </tr>
     <tr>
       <th>GMM</th>
-      <td>0.6469</td>
-      <td>0.6169</td>
-      <td>1341.3687</td>
-      <td>0.0648</td>
-      <td>0.1619</td>
-      <td>0.4149</td>
+      <td>0.6215</td>
+      <td>0.6044</td>
+      <td>1010.2720</td>
+      <td>0.5624</td>
+      <td>0.1765</td>
+      <td>0.7000</td>
     </tr>
     <tr>
       <th>FCM</th>
-      <td>0.6513</td>
-      <td>0.5104</td>
-      <td>1203.5819</td>
-      <td>0.0162</td>
-      <td>0.1953</td>
-      <td>0.3383</td>
+      <td>0.6215</td>
+      <td>0.6044</td>
+      <td>1010.2720</td>
+      <td>0.5624</td>
+      <td>0.1765</td>
+      <td>0.7000</td>
+    </tr>
+    <tr>
+      <th>SOM</th>
+      <td>0.6215</td>
+      <td>0.6044</td>
+      <td>1010.2720</td>
+      <td>0.5624</td>
+      <td>0.1765</td>
+      <td>0.7000</td>
     </tr>
   </tbody>
 </table></details></section>
