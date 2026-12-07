@@ -202,5 +202,15 @@
   "k": "A_base=2, B_regressiva=3",
   "celulas": "47",
   "ciclo_ref": 100
+ },
+ "Tabela-04_verdes_variacao_13-datasets.html": {
+  "fase": "Todos os campos da tabela (verdes)",
+  "titulo": "Tabela 04: campos verdes, ciclo 100 + variação do ciclo 10 ao 100",
+  "data": "2026-12-07",
+  "datasets": "13 datasets Li-ion",
+  "features": "nominal, catodo, anodo, formato, prot_carga, prot_descarga, faixa_soc, prof_carga, prof_descarga, v_max, v_min, ciclos_gastos, n_ciclo, tensao, corrente, cap, cap_carga, tempo, dtensao, dcorrente, dcap, dcap_carga, dtempo",
+  "k": "16",
+  "celulas": "857",
+  "ciclo_ref": 100
  }
 }
