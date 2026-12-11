@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório de clustering · BatteryLife</title>
+<link rel="stylesheet" href="estilo.css">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+</head>
+<body>
+<header class="topo">
+  <div class="marca">Laboratório de clustering <span class="sub">BatteryLife · 13 datasets Li-ion</span></div>
+  <nav class="abas" id="abas">
+    <button data-aba="experimento" class="ativa">Experimento</button>
+  </nav>
+  <div class="modo" id="modo"></div>
+</header>
+
+<main>
+  <!-- ===================== EXPERIMENTO ===================== -->
+  <section class="aba" id="aba-experimento">
+    <aside class="painel" id="painel">
+      <div class="etapa">
+        <div class="etapa-cab"><span class="etapa-nome">Teste</span></div>
+        <button id="bt-teste" class="seletor-teste" type="button"><span class="g" id="grupo-teste"></span><span class="t" id="nome-teste">Escolher teste</span><span class="seta">▾</span></button>
+        <div class="dica" id="info-teste"></div>
+      </div>
+
+      <div class="etapa" id="et-sel">
+        <label class="interruptor"><span class="etapa-nome">Seleção de características</span><input type="checkbox" id="on-sel" role="switch"><span class="trilho"></span></label>
+        <div class="estado" id="estado-sel"></div>
+        <div class="opcoes" id="op-sel"><label class="linha">Método <select id="ctl-sel"></select></label></div>
+      </div>
+
+      <div class="etapa" id="et-corr">
+        <label class="interruptor"><span class="etapa-nome">Remover redundantes (correlação)</span><input type="checkbox" id="on-corr" role="switch"><span class="trilho"></span></label>
+        <div class="estado" id="estado-corr"></div>
+        <div class="opcoes" id="op-corr"><label class="linha">Medida <select id="ctl-corr"><option value="spearman">Spearman</option><option value="pearson">Pearson</option></select></label></div>
+      </div>
+
+      <div class="etapa" id="et-pca">
+        <label class="interruptor"><span class="etapa-nome">PCA</span><input type="checkbox" id="on-pca" role="switch"><span class="trilho"></span></label>
+        <div class="estado" id="estado-pca"></div>
+      </div>
+
+      <div class="etapa">
+        <div class="etapa-cab"><span class="etapa-nome">Segundo estágio</span></div>
+        <div class="campo grade2" id="ctl-algs"></div>
+        <label class="interruptor menor"><span>Ensemble clustering (consenso)</span><input type="checkbox" id="ctl-ens" role="switch"><span class="trilho"></span></label>
+      </div>
+
+      <div class="etapa">
+        <div class="etapa-cab"><span class="etapa-nome">Fixo, como nos testes</span></div>
+        <div class="dica" id="info-fixo"></div>
+      </div>
+    </aside>
+
+    <div class="resultados" id="resultados"></div>
+  </section>
+
+  <!-- ===================== OUTRAS ABAS ===================== -->
+  <section class="aba larga" id="aba-comparar" hidden></section>
+  <section class="aba larga" id="aba-ablacao" hidden></section>
+  <section class="aba larga" id="aba-estabilidade" hidden></section>
+  <section class="aba larga" id="aba-custo" hidden></section>
+  <section class="aba larga" id="aba-dados" hidden></section>
+  <section class="aba larga" id="aba-metodos" hidden></section>
+</main>
+<dialog id="janela-testes" class="janela">
+  <div class="janela-cab"><h2>Testes já feitos</h2><button id="bt-fechar" class="link" type="button" aria-label="Fechar">Fechar</button></div>
+  <p class="nota">Cada teste abre exatamente como foi publicado (a marca ao lado diz se o resultado refeito bateu com o relatório).
+  Depois, os interruptores mostram o mesmo teste com a seleção ligada ou desligada, com correlação (Spearman ou Pearson) e com PCA.
+  Todas as combinações foram calculadas de verdade no notebook; nada é estimado.</p>
+  <div id="lista-testes"></div>
+</dialog>
+<div id="dica-flutuante" class="dica-flutuante" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
